@@ -1,0 +1,221 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-ivory: #FAF8F4;
+  --text-pine: #16382C;
+  --accent-crimson: #B91C1C;
+  --accent-gold: #C89B3C;
+  --border-champagne: #E6DEC8;
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--bg-ivory);
+  color: var(--text-pine);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg-ivory);
+  color: var(--text-pine);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Slim Gold Scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FAF8F4;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(200, 155, 60, 0.45);
+  border-radius: 999px;
+}
+
+/* GPU-Friendly Static Paper Grain (no mix-blend-mode repaint cost!) */
+.cotton-paper-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 55;
+  opacity: 0.024;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+}
+
+/* 3D Christmas Grand Hall Viewport (matches video's Z-corridor perspective) */
+.hall-3d-viewport {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  perspective: 1050px;
+  perspective-origin: 50% 49%;
+  background:
+    radial-gradient(circle at 50% 44%, #FFFFFF 0%, #F8F4EA 44%, #EAE1CE 100%);
+}
+
+.hall-3d-world {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.hall-3d-arch-layer {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(1320px, 98vw);
+  height: min(820px, 94vh);
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  pointer-events: none;
+}
+
+/* Perspective Cream & Gold Carpet Aisle Runner */
+.aisle-runner-plane {
+  position: absolute;
+  left: 50%;
+  bottom: -10%;
+  width: min(540px, 78vw);
+  height: 74vh;
+  transform-origin: 50% 100%;
+  transform: translateX(-50%) rotateX(73deg);
+  background: linear-gradient(
+    180deg,
+    rgba(250, 248, 244, 0) 0%,
+    rgba(247, 242, 232, 0.85) 18%,
+    #FBF9F4 55%,
+    #F3ECE0 100%
+  );
+  border-left: 3px double rgba(200, 155, 60, 0.65);
+  border-right: 3px double rgba(200, 155, 60, 0.65);
+  box-shadow: 0 0 50px rgba(22, 56, 44, 0.06);
+  pointer-events: none;
+}
+
+/* Translucent Vellum Sanctuary Card (Zero backdrop-filter GPU lag!) */
+.sanctuary-card {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(250, 248, 243, 0.94) 100%
+  );
+  border: 1px solid rgba(200, 155, 60, 0.46);
+  box-shadow:
+    0 24px 56px -16px rgba(22, 56, 44, 0.12),
+    0 4px 14px -2px rgba(200, 155, 60, 0.1),
+    inset 0 0 0 5px rgba(255, 255, 255, 0.72),
+    inset 0 0 0 6px rgba(200, 155, 60, 0.18);
+}
+
+/* Optical centering helper for wide letter-spaced uppercase labels */
+.tracking-optical {
+  letter-spacing: 0.24em;
+  padding-left: 0.24em;
+}
+
+/* Static Metallic Gold Foil Text (Zero continuous background-position repaint) */
+.gold-foil-accent {
+  background: linear-gradient(
+    120deg,
+    #9A701E 0%,
+    #C89B3C 32%,
+    #E6C167 52%,
+    #C89B3C 72%,
+    #92691A 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Tactile Luxury Button (Fixed Colors — Never White at Rest) */
+.luxury-btn {
+  transition:
+    transform 0.3s var(--ease-luxury),
+    box-shadow 0.3s var(--ease-luxury);
+}
+
+.luxury-btn:hover {
+  transform: translateY(-1px);
+}
+
+.luxury-btn:active {
+  transform: scale(0.965);
+}
+
+.btn-fixed-pine {
+  background-color: #16382C !important;
+  color: #FAF8F4 !important;
+  border: 1.5px solid #C89B3C !important;
+}
+
+.btn-fixed-crimson {
+  background-color: #B91C1C !important;
+  color: #FAF8F4 !important;
+  border: 1.5px solid #C89B3C !important;
+}
+
+.btn-fixed-gold {
+  background-color: #C89B3C !important;
+  color: #16382C !important;
+  border: 1.5px solid #8F671B !important;
+}
+
+.btn-fixed-muted {
+  background-color: #EFE9DC !important;
+  color: #16382C !important;
+  border: 1.5px solid rgba(200, 155, 60, 0.6) !important;
+}
+
+.luxury-btn:focus-visible,
+input:focus-visible,
+button:focus-visible {
+  outline: 2px solid #C89B3C;
+  outline-offset: 3px;
+}
+
+/* 3D Envelope Flip */
+.envelope-perspective {
+  perspective: 1200px;
+}
+
+.envelope-flip {
+  transform-style: preserve-3d;
+  transition: transform 0.72s var(--ease-luxury);
+}
+
+.envelope-flip.is-open {
+  transform: rotateY(180deg);
+}
+
+.envelope-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.envelope-back {
+  transform: rotateY(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .luxury-btn,
+  .envelope-flip {
+    transition-duration: 0.01ms !important;
+  }
+}
